@@ -8,16 +8,19 @@ Live: https://namh38873-code.github.io/block-dungeon-web/
 
 ## Nội dung
 
-3 nhiệm vụ khám phá mở 38×26 (dữ liệu mission v4 của đối tác: layout,
-heightmap 0–6, stairs, exit portal, objectives, camps, secrets, waves):
+**v3.0 — 3 tuyến khám phá đường dài 168×36** (không còn map ô vuông khép
+kín): mỗi nhiệm vụ là một tuyến chạy dài uốn qua 5 khu nối tiếp, nhánh phụ
+tới rương bí mật, checkpoint lửa trại giữa tuyến, objective theo thứ tự
+dọc đường, cổng khóa mở khi xong chặng trước, quái càng sâu càng mạnh,
+minimap dải tuyến dài + marker objective, fog/nền đổi theo khu
+(ngoài trời sáng → hang tối), chunk culling theo vùng quanh người chơi.
 
-1. **Rừng Tàn Tích** — giải cứu 3 dân làng → phá 3 cờ địch → mở cổng tàn
-   tích, hạ Đội Trưởng Xương.
-2. **Lò Rèn Dung Nham** — cứu 4 thợ mỏ → tắt 3 lò rèn → mở kho vũ khí,
-   hạ Khổng Lồ Lò Rèn.
-3. **Ngai Băng Vĩnh Cửu** — thắp 3 đèn hiệu → mở cổng lâu đài băng →
-   hạ boss **Vua Băng Cổ** (3 phase: đập băng/triệu hồi, vòng băng/lao tới,
-   bão tuyết/cuồng nộ).
+1. **Đồi Núi & Hầm Mộ** — đồi núi/rừng → tàn tích trên dốc, cầu qua ao →
+   cửa hang → hang động đuốc/thạch nhũ → hầm mộ trong hang → cổng thoát.
+2. **Hang Dung Nham & Lò Rèn** — núi đá/mỏ bỏ hoang → hang động →
+   cầu qua sông dung nham → hầm lò rèn trong hang → kho vũ khí.
+3. **Đồi Tuyết & Ngai Băng** — đồi tuyết → hang băng → cầu băng →
+   hầm ngục băng → boss **Vua Băng Cổ** 3 phase cuối tuyến.
 
 Engine tự bổ sung phần JSON chưa có: cột khối xếp chồng theo heightmap
 (mặt trên/mặt bên texture pixel khác nhau, strata theo lớp), tường trước

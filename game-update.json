@@ -1,8 +1,8 @@
 {
-  "version": 2,
-  "versionName": "2.0",
-  "zipUrl": "https://namh38873-code.github.io/block-dungeon-web/game-v2.zip",
-  "size": 298075,
-  "sha256": "4a7fdc20fc1dde142d6f75649a53181f5a0edfa5cfe352054d7c11ad1724517a",
-  "notes": "3 nhiệm vụ khám phá mở 38x26: Rừng Tàn Tích, Lò Rèn Dung Nham, Ngai Băng Vĩnh Cửu. Heightmap khối xếp chồng, cầu thang, cổng thoát, trại hồi sinh, rương bí mật, boss Vua Băng Cổ 3 phase."
+  "version": 3,
+  "versionName": "3.0",
+  "zipUrl": "https://namh38873-code.github.io/block-dungeon-web/game-v3.zip",
+  "size": 303338,
+  "sha256": "3b6fba8d76af5e0c9b0b4d89f5e26443f59c3c5950ad8b2d3af6af1825ff59a8",
+  "notes": "v3 tuyến đường dài: đồi núi -> hang động -> hầm ngục trong hang dung nham/băng, checkpoint, minimap tuyến, boss cuối tuyến."
 }
