@@ -8,6 +8,22 @@ Live: https://namh38873-code.github.io/block-dungeon-web/
 
 ## Nội dung
 
+**v4.0 — 5 tuyến chọn ở trại**: giữ nguyên 3 tuyến v3.0 (168×36) và thêm
+2 tuyến dài của Muse bên Nam Hoàng, tích hợp vào cùng engine:
+
+4. **Tuyến Hầm Ngục Dài 176×44** — đồi cỏ → rừng tàn tích (cầu sông, phá cờ,
+   cổng miệng hang) → hang động (thắp đuốc cổ, cầu vực) → hồ dung nham
+   (vặn van, cổng lò rèn) → dốc lò rèn leo thềm (tắt lò, cổng arena) →
+   boss **Chúa Lò Magma** 3 phase. 5 rương bí mật, 6 trại/checkpoint.
+5. **Tuyến Băng Dài 184×48** (gói gốc dọc 48×184, xoay ngang cho cùng engine) —
+   làng tuyết → rừng thông → hồ băng nứt (phá ấn băng, cổng hang) →
+   hang băng (phá tinh thể, cổng lâu đài) → lâu đài băng leo thềm
+   (vô hiệu pháo băng, cổng arena) → boss **Vua Băng Cổ** 1250 HP 3 phase.
+   Băng mỏng trơn + nứt gây sát thương. 5 rương bí mật, 6 trại/checkpoint.
+
+Mỗi đoạn tuyến có texture mặt trên/mặt bên riêng; cổng tự mở khi xong
+mục tiêu mở khóa; hazard theo đoạn (nước chậm / vực / dung nham / băng mỏng).
+
 **v3.0 — 3 tuyến khám phá đường dài 168×36** (không còn map ô vuông khép
 kín): mỗi nhiệm vụ là một tuyến chạy dài uốn qua 5 khu nối tiếp, nhánh phụ
 tới rương bí mật, checkpoint lửa trại giữa tuyến, objective theo thứ tự

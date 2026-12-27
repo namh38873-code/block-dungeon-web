@@ -1,8 +1,8 @@
 {
-  "version": 3,
-  "versionName": "3.0",
-  "zipUrl": "https://namh38873-code.github.io/block-dungeon-web/game-v3.zip",
-  "size": 303640,
-  "sha256": "3f8c042808999d1da8461e4f046d94012d17ecf5bc6df78f6c36ec403c80e471",
-  "notes": "v3 tuyến đường dài: đồi núi -> hang động -> hầm ngục trong hang dung nham/băng, checkpoint, minimap tuyến, boss cuối tuyến."
+  "version": 4,
+  "versionName": "4.0",
+  "zipUrl": "https://namh38873-code.github.io/block-dungeon-web/game-v4.zip",
+  "size": 315649,
+  "sha256": "44acd0afc8b4fbd4fa76a347bde14e6030fc1ed6c192afc6bc46b73f22090376",
+  "notes": "v4.0: giữ 3 tuyến v3, thêm Tuyến Hầm Ngục Dài 176 ô (đồi cỏ -> hang -> dung nham -> Chúa Lò Magma) và Tuyến Băng Dài 184 ô (làng tuyết -> hồ băng -> lâu đài -> Vua Băng Cổ), cổng tự mở theo mục tiêu, checkpoint/rương bí mật."
 }
