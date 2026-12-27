@@ -1,8 +1,8 @@
 {
-  "version": 5,
-  "versionName": "5.0",
-  "zipUrl": "https://namh38873-code.github.io/block-dungeon-web/game-v5.zip",
-  "size": 319275,
-  "sha256": "5964eebf7c898575c6606f394cbc8a3e676ba3917e82ad35a28deba5b775ff27",
-  "notes": "v5.0: đường đi lát sáng viền đậm dễ nhìn, tường/mặt bên tối hơn; tối ưu khung hình (độ phân giải động, bóng nhẹ, cull chunk); giáp/vũ khí hiện rõ trên nhân vật; làm lại UI menu/HUD/trang bị/loot."
+  "version": 6,
+  "versionName": "6.0",
+  "zipUrl": "https://namh38873-code.github.io/block-dungeon-web/game-v6.zip",
+  "size": 328942,
+  "sha256": "171eac138bd8c83dbf8872dde4d755cc01d139b53504421a5b3044a0d4aecd38",
+  "notes": "v6.0: thu nho HUD/nut/joystick dung ti le dien thoai ngang, toast nho gon dong hop, popup loot vua man hinh; moi nut co icon pixel rieng ve cho game (kiem/lan/cau lua/hoi mau/binh mau/trang bi/tuong tac), bo emoji mac dinh."
 }
