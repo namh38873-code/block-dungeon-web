@@ -1,8 +1,8 @@
 {
-  "version": 4,
-  "versionName": "4.0",
-  "zipUrl": "https://namh38873-code.github.io/block-dungeon-web/game-v4.zip",
-  "size": 315649,
-  "sha256": "44acd0afc8b4fbd4fa76a347bde14e6030fc1ed6c192afc6bc46b73f22090376",
-  "notes": "v4.0: giữ 3 tuyến v3, thêm Tuyến Hầm Ngục Dài 176 ô (đồi cỏ -> hang -> dung nham -> Chúa Lò Magma) và Tuyến Băng Dài 184 ô (làng tuyết -> hồ băng -> lâu đài -> Vua Băng Cổ), cổng tự mở theo mục tiêu, checkpoint/rương bí mật."
+  "version": 5,
+  "versionName": "5.0",
+  "zipUrl": "https://namh38873-code.github.io/block-dungeon-web/game-v5.zip",
+  "size": 319275,
+  "sha256": "5964eebf7c898575c6606f394cbc8a3e676ba3917e82ad35a28deba5b775ff27",
+  "notes": "v5.0: đường đi lát sáng viền đậm dễ nhìn, tường/mặt bên tối hơn; tối ưu khung hình (độ phân giải động, bóng nhẹ, cull chunk); giáp/vũ khí hiện rõ trên nhân vật; làm lại UI menu/HUD/trang bị/loot."
 }

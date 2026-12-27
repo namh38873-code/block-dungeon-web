@@ -10,105 +10,131 @@
   #game{position:fixed;inset:0}
   canvas{display:block}
   .hidden{display:none!important}
+  .panel{background:linear-gradient(180deg,rgba(26,30,46,.92),rgba(13,16,28,.94));border:3px solid #3d4666;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.14)}
 
   /* ---------- HUD ---------- */
   #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
-  #topLeft{position:absolute;top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left))}
-  #hearts{font-size:19px;letter-spacing:2px;text-shadow:0 2px 3px #000;line-height:1}
-  #hpBarWrap{width:min(230px,32vw);height:15px;background:rgba(0,0,0,.62);border:2px solid #2b2f3a;border-radius:8px;overflow:hidden;margin-top:4px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
-  #hpBar{height:100%;width:100%;background:linear-gradient(180deg,#ff7a6b,#d92b1f 55%,#a31208);transition:width .18s}
-  #hpText{position:relative;top:-15px;text-align:center;font-size:11px;font-weight:800;text-shadow:0 1px 2px #000}
-  #xpBarWrap{width:min(230px,32vw);height:8px;background:rgba(0,0,0,.62);border:2px solid #2b2f3a;border-radius:6px;overflow:hidden;margin-top:2px}
-  #xpBar{height:100%;width:0%;background:linear-gradient(180deg,#8ef58a,#2fae3f);transition:width .25s}
-  #statLine{margin-top:4px;font-size:13px;font-weight:800;text-shadow:0 2px 3px #000;display:flex;gap:12px}
+  #topLeft{width:min(308px,42vw);position:absolute;top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));padding:8px 12px 9px;max-width:46vw}
+  #hearts{font-size:17px;letter-spacing:2px;text-shadow:0 2px 3px #000;line-height:1}
+  #hpBarWrap{position:relative;width:min(240px,34vw);height:19px;background:#2a0d0d;border:3px solid #10131f;border-radius:6px;overflow:hidden;margin-top:5px;box-shadow:inset 0 2px 5px rgba(0,0,0,.8)}
+  #hpBar{height:100%;width:100%;background:linear-gradient(180deg,#ff8a76,#e02b1c 55%,#9c1005);transition:width .18s}
+  #hpText{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;text-shadow:0 1px 3px #000}
+  #xpBarWrap{width:min(240px,34vw);height:9px;background:#0d2412;border:2px solid #10131f;border-radius:5px;overflow:hidden;margin-top:4px}
+  #xpBar{height:100%;width:0%;background:linear-gradient(180deg,#a5f58a,#2fae3f);transition:width .25s}
+  #statLine{margin-top:6px;font-size:14px;font-weight:900;text-shadow:0 2px 3px #000;display:flex;gap:8px;flex-wrap:wrap}
+  #statLine span{background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.18);border-radius:7px;padding:2px 9px}
   #statLine .coin{color:#ffd94d}#statLine .lvl{color:#9be15d}
-  #gearLine{margin-top:2px;font-size:11px;font-weight:700;color:#cfe3ff;text-shadow:0 1px 2px #000;max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #gearLine{margin-top:5px;font-size:11.5px;font-weight:800;color:#cfe3ff;text-shadow:0 1px 2px #000;white-space:normal;line-height:1.45}
 
-  #objective{position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(10,12,20,.68);border:2px solid rgba(255,217,77,.55);border-radius:12px;padding:6px 16px;text-align:center;max-width:52vw}
-  #objective .mapName{font-size:15px;font-weight:900;color:#ffd94d;letter-spacing:.4px}
-  #objective .objText{font-size:12px;font-weight:700;color:#e8ecf5}
+  #objective{position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);border-color:rgba(255,217,77,.65);padding:7px 18px 8px;text-align:center;max-width:50vw}
+  #objective .mapName{font-size:16px;font-weight:900;color:#ffd94d;letter-spacing:.4px;text-shadow:0 2px 3px #000}
+  #objective .objText{font-size:13px;font-weight:800;color:#f2f6ff;text-shadow:0 1px 2px #000;margin-top:1px}
 
-  #minimap{position:absolute;top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));width:168px;height:64px;background:rgba(8,10,16,.66);border:2px solid rgba(255,255,255,.25);border-radius:10px}
+  #minimap{position:absolute;top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));width:176px;height:68px;background:rgba(8,10,16,.8);border:3px solid #3d4666;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+  #gearBtn{position:absolute;top:calc(86px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));pointer-events:auto;cursor:pointer;border:3px solid #8a5605;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:900;color:#3a2400;background:linear-gradient(180deg,#ffe29a,#f5a623);box-shadow:0 4px 0 #8a5605,0 8px 16px rgba(0,0,0,.5)}
+  #gearBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5605}
 
-  #bossWrap{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(520px,56vw);text-align:center}
-  #bossName{font-size:16px;font-weight:900;color:#bfe9ff;text-shadow:0 2px 4px #000,0 0 14px rgba(56,189,248,.8);letter-spacing:1px}
-  #bossBarWrap{height:16px;background:rgba(0,0,0,.65);border:2px solid #7dd3fc;border-radius:9px;overflow:hidden;margin-top:3px}
+  #bossWrap{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(540px,56vw);text-align:center}
+  #bossName{font-size:17px;font-weight:900;color:#bfe9ff;text-shadow:0 2px 4px #000,0 0 14px rgba(56,189,248,.8);letter-spacing:1px}
+  #bossBarWrap{height:19px;background:rgba(0,0,0,.7);border:3px solid #7dd3fc;border-radius:8px;overflow:hidden;margin-top:3px}
   #bossBar{height:100%;width:100%;background:linear-gradient(180deg,#a5f3fc,#0284c7 60%,#075985);transition:width .2s}
 
-  #toast{position:absolute;top:82px;left:50%;transform:translateX(-50%);font-size:clamp(18px,3.4vw,30px);font-weight:900;color:#fff;text-shadow:0 3px 6px #000,0 0 18px rgba(255,180,0,.65);opacity:0;transition:opacity .3s;text-align:center;white-space:nowrap}
+  #toast{position:absolute;top:96px;left:50%;transform:translateX(-50%);font-size:clamp(18px,3.4vw,30px);font-weight:900;color:#fff;text-shadow:0 3px 6px #000,0 0 18px rgba(255,180,0,.65);opacity:0;transition:opacity .3s;text-align:center;white-space:nowrap;z-index:7}
   #vignette{position:absolute;inset:0;box-shadow:inset 0 0 120px 40px rgba(220,30,20,.85);opacity:0;transition:opacity .12s}
-  .floatText{position:absolute;font-weight:900;text-shadow:0 2px 3px #000;pointer-events:none;transform:translate(-50%,-100%);white-space:nowrap}
+  .floatText{position:absolute;font-weight:900;text-shadow:0 2px 3px #000;pointer-events:none;transform:translate(-50%,-100%);white-space:nowrap;z-index:6}
 
   /* ---------- Controls ---------- */
-  #joyZone{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.28);z-index:6;touch-action:none}
-  #joyKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3f6ff,#9aa7c2 60%,#5d6b8c);border:2px solid rgba(0,0,0,.35);transform:translate(-50%,-50%);box-shadow:0 4px 10px rgba(0,0,0,.55)}
-  #buttons{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:196px;height:168px;z-index:6}
-  .gbtn{position:absolute;border-radius:50%;border:3px solid rgba(0,0,0,.45);color:#fff;font-weight:900;text-shadow:0 2px 3px rgba(0,0,0,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;box-shadow:0 5px 12px rgba(0,0,0,.55),inset 0 2px 4px rgba(255,255,255,.35)}
-  .gbtn:active,.gbtn.pressed{filter:brightness(1.35);transform:scale(.94)}
-  .gbtn .ic{font-size:24px;line-height:1}
-  .gbtn .lb{font-size:10px;letter-spacing:.5px;margin-top:2px}
-  .gbtn .cd{position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
-  #btnAttack{right:0;bottom:26px;width:88px;height:88px;background:radial-gradient(circle at 35% 30%,#ffb199,#e8490f 62%,#9a2603)}
-  #btnRoll{right:96px;bottom:0;width:66px;height:66px;background:radial-gradient(circle at 35% 30%,#b9f2ff,#1d9bbf 62%,#0c5d78)}
-  #btnSkill1{right:86px;bottom:82px;width:66px;height:66px;background:radial-gradient(circle at 35% 30%,#ffe29a,#f59e0b 60%,#92580a)}
-  #btnSkill2{right:8px;bottom:122px;width:60px;height:60px;background:radial-gradient(circle at 35% 30%,#c4ffd2,#22b573 60%,#0e6b41)}
-  #btnPotion{right:158px;bottom:64px;width:56px;height:56px;background:radial-gradient(circle at 35% 30%,#ffc2d6,#e11d63 62%,#8f0f3e)}
-  #btnPotion .count{position:absolute;top:-4px;right:-2px;background:#fff;color:#b3124a;border-radius:50%;width:22px;height:22px;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #8f0f3e;text-shadow:none}
+  #joyZone{position:fixed;left:calc(20px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));width:138px;height:138px;border-radius:26px;background:rgba(10,13,24,.45);border:3px solid rgba(255,255,255,.35);z-index:6;touch-action:none;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35)}
+  #joyKnob{position:absolute;left:50%;top:50%;width:58px;height:58px;border-radius:16px;background:linear-gradient(180deg,#f3f6ff,#9aa7c2 60%,#5d6b8c);border:3px solid rgba(0,0,0,.45);transform:translate(-50%,-50%);box-shadow:0 5px 12px rgba(0,0,0,.6),inset 0 2px 3px rgba(255,255,255,.7)}
+  #buttons{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:206px;height:178px;z-index:6}
+  .gbtn{position:absolute;border-radius:20px;border:3px solid rgba(0,0,0,.55);color:#fff;font-weight:900;text-shadow:0 2px 3px rgba(0,0,0,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;box-shadow:0 6px 0 rgba(0,0,0,.45),0 10px 18px rgba(0,0,0,.5),inset 0 2px 4px rgba(255,255,255,.4)}
+  .gbtn:active,.gbtn.pressed{filter:brightness(1.35);transform:translateY(3px)}
+  .gbtn .ic{font-size:26px;line-height:1}
+  .gbtn .lb{font-size:10.5px;letter-spacing:.6px;margin-top:3px;background:rgba(0,0,0,.35);border-radius:5px;padding:1px 6px}
+  .gbtn .cd{position:absolute;inset:0;border-radius:17px;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900}
+  #btnAttack{right:0;bottom:26px;width:92px;height:92px;background:linear-gradient(180deg,#ffb199,#e8490f 62%,#9a2603)}
+  #btnRoll{right:100px;bottom:0;width:70px;height:70px;background:linear-gradient(180deg,#b9f2ff,#1d9bbf 62%,#0c5d78)}
+  #btnSkill1{right:90px;bottom:86px;width:70px;height:70px;background:linear-gradient(180deg,#ffe29a,#f59e0b 60%,#92580a)}
+  #btnSkill2{right:8px;bottom:128px;width:64px;height:64px;background:linear-gradient(180deg,#c4ffd2,#22b573 60%,#0e6b41)}
+  #btnPotion{right:166px;bottom:68px;width:60px;height:60px;background:linear-gradient(180deg,#ffc2d6,#e11d63 62%,#8f0f3e)}
+  #btnPotion .count{position:absolute;top:-6px;right:-4px;background:#fff;color:#b3124a;border-radius:8px;min-width:24px;height:24px;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #8f0f3e;text-shadow:none;padding:0 4px}
 
   /* ---------- Loot popup ---------- */
-  #lootPop{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;background:linear-gradient(180deg,rgba(24,28,44,.96),rgba(12,14,24,.96));border:3px solid #ffd94d;border-radius:16px;padding:12px 18px;min-width:min(400px,88vw);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.7)}
-  #lootPop .rarity{font-size:11px;font-weight:900;letter-spacing:2px}
-  #lootPop .itemName{font-size:20px;font-weight:900;margin:2px 0}
-  #lootPop .itemStats{font-size:13px;font-weight:700;color:#dbe7ff;line-height:1.5}
-  #lootPop .compare{font-size:12px;font-weight:800;margin-top:4px}
-  #lootPop .row{display:flex;gap:10px;justify-content:center;margin-top:10px}
-  .bigBtn{pointer-events:auto;cursor:pointer;border:none;border-radius:12px;padding:11px 22px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(180deg,#4ade80,#16a34a);box-shadow:0 4px 0 #0b5c2a,0 8px 16px rgba(0,0,0,.5);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  #lootPop{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;border:3px solid #ffd94d;border-radius:14px;padding:14px 20px 16px;width:min(440px,92vw);text-align:center}
+  #lootPop .rarity{font-size:12px;font-weight:900;letter-spacing:3px}
+  #lootPop .itemName{font-size:23px;font-weight:900;margin:3px 0 8px;text-shadow:0 2px 4px #000}
+  #lootPop .itemStats{font-size:14px;font-weight:800;color:#dbe7ff;line-height:1.6;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 12px}
+  #lootPop .compare{font-size:13px;font-weight:800;margin-top:8px;background:rgba(0,0,0,.4);border:2px solid rgba(255,217,77,.4);border-radius:10px;padding:7px 12px}
+  #lootPop .row{display:flex;gap:12px;justify-content:center;margin-top:12px}
+  .bigBtn{pointer-events:auto;cursor:pointer;border:3px solid rgba(0,0,0,.4);border-radius:11px;padding:13px 26px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#4ade80,#16a34a);box-shadow:0 5px 0 #0b5c2a,0 10px 18px rgba(0,0,0,.5);text-shadow:0 1px 2px rgba(0,0,0,.6)}
   .bigBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #0b5c2a}
-  .bigBtn.gray{background:linear-gradient(180deg,#8b95ab,#55617a);box-shadow:0 4px 0 #333c4f,0 8px 16px rgba(0,0,0,.5)}
-  .bigBtn.gold{background:linear-gradient(180deg,#ffd94d,#e8930c);box-shadow:0 4px 0 #8a5605,0 8px 16px rgba(0,0,0,.5);color:#3a2400;text-shadow:none}
-  .bigBtn.blue{background:linear-gradient(180deg,#5ec8ff,#1473c9);box-shadow:0 4px 0 #0a4479,0 8px 16px rgba(0,0,0,.5)}
+  .bigBtn.gray{background:linear-gradient(180deg,#8b95ab,#55617a);box-shadow:0 5px 0 #333c4f,0 10px 18px rgba(0,0,0,.5)}
+  .bigBtn.gold{background:linear-gradient(180deg,#ffd94d,#e8930c);box-shadow:0 5px 0 #8a5605,0 10px 18px rgba(0,0,0,.5);color:#3a2400;text-shadow:none}
+  .bigBtn.blue{background:linear-gradient(180deg,#5ec8ff,#1473c9);box-shadow:0 5px 0 #0a4479,0 10px 18px rgba(0,0,0,.5)}
+
+  /* ---------- Panel trang bị ---------- */
+  .gearPanel{padding:12px 14px;text-align:left}
+  .gearPanel h3{font-size:15px;font-weight:900;color:#ffd94d;letter-spacing:1px;margin-bottom:9px;text-shadow:0 2px 3px #000}
+  .gearSlot{display:flex;align-items:center;gap:11px;background:rgba(0,0,0,.42);border:2px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 11px;margin-bottom:6px}
+  .gearSlot .gic{font-size:26px;width:44px;height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:9px}
+  .gearSlot .gname{font-size:15px;font-weight:900;line-height:1.25}
+  .gearSlot .gstat{font-size:12px;font-weight:800;color:#cfe3ff;line-height:1.4}
+  .gearSlot .grar{font-size:10px;font-weight:900;letter-spacing:1.5px}
+  #gearScreen{position:fixed;inset:0;z-index:11;display:flex;align-items:center;justify-content:center;background:rgba(4,6,12,.72);padding:16px}
+  #gearScreen .gearPanel{width:min(460px,94vw);max-height:92vh;overflow-y:auto}
+  #gearStats{font-size:14px;font-weight:800;line-height:1.7;color:#e8f2ff;background:rgba(0,0,0,.42);border:2px solid rgba(255,217,77,.4);border-radius:10px;padding:9px 13px;margin:4px 0 12px}
 
   /* ---------- Screens ---------- */
-  .screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,rgba(38,48,86,.88),rgba(5,7,13,.96) 75%);padding:16px;text-align:center;overflow-y:auto}
-  .gameTitle{font-size:clamp(26px,5.2vw,44px);font-weight:900;letter-spacing:1px;line-height:1.05;background:linear-gradient(180deg,#fff3b0,#ffb703 55%,#c96a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.55))}
-  .gameSub{font-size:clamp(13px,2.4vw,17px);font-weight:700;color:#cfe3ff;margin-top:6px;text-shadow:0 2px 4px #000}
-  .levelCards{display:flex;gap:10px;margin:12px 0 4px;flex-wrap:wrap;justify-content:center}
-  .levelCard{width:min(168px,17.5vw);border-radius:16px;padding:10px 8px 9px;border:3px solid rgba(255,255,255,.25);cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.6);transition:transform .12s}
+  .screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:radial-gradient(ellipse at 50% 30%,rgba(38,48,86,.72),rgba(5,7,13,.93) 78%);padding:10px 14px;text-align:center;overflow-y:auto}
+  .gameTitle{font-size:clamp(25px,4.2vw,38px);font-weight:900;letter-spacing:1px;line-height:1.05;background:linear-gradient(180deg,#fff3b0,#ffb703 55%,#c96a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.6))}
+  .gameSub{font-size:clamp(13px,2.3vw,16px);font-weight:800;color:#e2edff;margin-top:6px;text-shadow:0 2px 4px #000;max-width:92vw}
+  #menuMain{display:flex;gap:12px;width:min(1180px,97vw);align-items:stretch;justify-content:center;margin-top:12px;max-width:97vw}
+  #menuGear{width:min(272px,29vw);flex:0 0 auto}
+  .levelCards{flex:1;display:grid;grid-template-columns:repeat(5,minmax(102px,1fr));gap:10px;align-content:stretch}
+  .levelCard{border-radius:14px;padding:12px 9px 11px;border:3px solid rgba(255,255,255,.3);cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.25);transition:transform .12s;display:flex;flex-direction:column;justify-content:center}
   .levelCard:active{transform:scale(.96)}
-  .levelCard .ic{font-size:30px;line-height:1.1}
-  .levelCard .nm{font-size:14px;font-weight:900;margin-top:4px;text-shadow:0 2px 3px #000}
-  .levelCard .ds{font-size:10.5px;font-weight:700;color:#e6edff;margin-top:3px;line-height:1.45}
+  .levelCard .ic{font-size:34px;line-height:1.15}
+  .levelCard .nm{font-size:14.5px;font-weight:900;margin-top:5px;text-shadow:0 2px 3px #000;line-height:1.3}
+  .levelCard .ds{font-size:11px;font-weight:700;color:#eef3ff;margin-top:4px;line-height:1.5}
   .levelCard.locked{filter:grayscale(.9) brightness(.55);cursor:default}
-  .card1{background:linear-gradient(180deg,#2e4a3e,#14231c)}
-  .card2{background:linear-gradient(180deg,#6b2a12,#2a1006)}
-  .card3{background:linear-gradient(180deg,#155e8a,#0a2438)}
-  .card4{background:linear-gradient(180deg,#7a2a12,#2a0f06)}
-  .card5{background:linear-gradient(180deg,#1d6fa8,#0a2a44)}
+  .card1{background:linear-gradient(180deg,#35634d,#12231b)}
+  .card2{background:linear-gradient(180deg,#8a3a16,#2a1006)}
+  .card3{background:linear-gradient(180deg,#1d74a8,#0a2438)}
+  .card4{background:linear-gradient(180deg,#9c3a16,#2a0f06)}
+  .card5{background:linear-gradient(180deg,#2583c4,#0a2a44)}
+  #saveInfo{margin-top:11px;padding:7px 16px;font-size:14px}
+  .controlsHint{margin-top:8px;font-size:12.5px;font-weight:800;color:#dbe7ff;text-shadow:0 2px 4px #000;background:rgba(0,0,0,.4);border-radius:9px;padding:6px 14px}
   .screen .row{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;justify-content:center}
-  .summaryBox{background:rgba(12,15,26,.85);border:2px solid rgba(255,217,77,.5);border-radius:16px;padding:14px 22px;margin-top:14px;font-size:15px;font-weight:700;line-height:1.75;min-width:min(420px,90vw)}
+  .summaryBox{border-color:rgba(255,217,77,.55);padding:16px 24px;margin-top:14px;font-size:16px;font-weight:800;line-height:1.8;min-width:min(440px,92vw)}
   .summaryBox .gold{color:#ffd94d}
-  #btnInteract{position:fixed;right:calc(224px + env(safe-area-inset-right));bottom:calc(150px + env(safe-area-inset-bottom));z-index:8;border:3px solid #8a5605;border-radius:16px;padding:14px 18px;font-size:16px;font-weight:900;color:#3a2400;background:linear-gradient(180deg,#ffe29a,#f5a623);box-shadow:0 6px 0 #8a5605,0 12px 24px rgba(0,0,0,.55);touch-action:none;animation:pulseBtn .7s infinite alternate}
+  #btnInteract{position:fixed;right:calc(238px + env(safe-area-inset-right));bottom:calc(156px + env(safe-area-inset-bottom));z-index:8;border:3px solid #8a5605;border-radius:14px;padding:16px 20px;font-size:17px;font-weight:900;color:#3a2400;background:linear-gradient(180deg,#ffe29a,#f5a623);box-shadow:0 6px 0 #8a5605,0 12px 24px rgba(0,0,0,.55);touch-action:none;animation:pulseBtn .7s infinite alternate}
   #btnInteract:active{transform:translateY(4px);box-shadow:0 2px 0 #8a5605}
   @keyframes pulseBtn{from{filter:brightness(1)}to{filter:brightness(1.18)}}
-  #updateBanner{position:fixed;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9;background:linear-gradient(180deg,#1d4ed8,#123a8f);border:2px solid #93c5fd;border-radius:12px;padding:8px 16px;font-size:13px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.6);text-align:center;max-width:92vw}
+  #updateBanner{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9;background:linear-gradient(180deg,#1d4ed8,#123a8f);border:3px solid #93c5fd;border-radius:12px;padding:9px 18px;font-size:14px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.6);text-align:center;max-width:92vw}
   #rotateHint{position:fixed;inset:0;z-index:20;background:#0b0e14;display:none;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-align:center;padding:24px}
   @media (orientation:portrait){#rotateHint{display:flex}}
-  #loading{position:fixed;inset:0;z-index:30;background:#0b0e14;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#ffd94d}
+  @media (max-height:430px){
+    .gameTitle{font-size:30px}.levelCard .ic{font-size:24px}.levelCard .ds{display:none}
+    #menuGear .gearSlot{padding:5px 9px;margin-bottom:5px}.gearSlot .gic{width:34px;height:34px;flex-basis:34px;font-size:19px}
+    .controlsHint{display:none}
+  }
+  #loading{position:fixed;inset:0;z-index:30;background:#0b0e14;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:#ffd94d}
 </style>
 </head>
 <body>
 <div id="game"></div>
 
 <div id="hud" class="hidden">
-  <div id="topLeft">
+  <div id="topLeft" class="panel">
     <div id="hearts">❤️❤️❤️❤️❤️</div>
     <div id="hpBarWrap"><div id="hpBar"></div><div id="hpText">120 / 120</div></div>
     <div id="xpBarWrap"><div id="xpBar"></div></div>
     <div id="statLine"><span class="lvl" id="lvlText">Cấp 1</span><span class="coin" id="coinText">🪙 0</span><span id="shieldText"></span></div>
     <div id="gearLine"></div>
   </div>
-  <div id="objective"><div class="mapName" id="objMap"></div><div class="objText" id="objText"></div></div>
-  <canvas id="minimap" width="168" height="64"></canvas>
+  <div id="objective" class="panel"><div class="mapName" id="objMap"></div><div class="objText" id="objText"></div></div>
+  <canvas id="minimap" width="176" height="68"></canvas>
+  <button id="gearBtn">🎒 TRANG BỊ</button>
   <div id="bossWrap" class="hidden"><div id="bossName">👑 VUA BĂNG CỔ</div><div id="bossBarWrap"><div id="bossBar"></div></div></div>
   <div id="toast"></div>
   <div id="vignette"></div>
@@ -126,14 +152,23 @@
 
 <button id="btnInteract" class="hidden">✋ TƯƠNG TÁC</button>
 
-<div id="lootPop" class="hidden">
+<div id="lootPop" class="panel hidden">
   <div class="rarity" id="lootRarity"></div>
   <div class="itemName" id="lootName"></div>
   <div class="itemStats" id="lootStats"></div>
   <div class="compare" id="lootCompare"></div>
   <div class="row">
-    <button class="bigBtn" id="lootEquip">TRANG BỊ</button>
+    <button class="bigBtn" id="lootEquip">✅ TRANG BỊ</button>
     <button class="bigBtn gray" id="lootSkip">BỎ QUA (+🪙)</button>
+  </div>
+</div>
+
+<div id="gearScreen" class="hidden">
+  <div class="gearPanel panel">
+    <h3>🎒 TRANG BỊ NHÂN VẬT</h3>
+    <div id="gearSlots"></div>
+    <div id="gearStats"></div>
+    <div style="text-align:center"><button class="bigBtn gold" id="gearClose">ĐÓNG</button></div>
   </div>
 </div>
 
@@ -141,16 +176,22 @@
 
 <div class="screen" id="startScreen">
   <div class="gameTitle">HẦM NGỤC KHỐI VUÔNG</div>
-  <div class="gameSub">5 tuyến chọn ở trại · 3 tuyến khám phá + Tuyến Hầm Ngục Dài (đồi cỏ → dung nham → Chúa Lò Magma) + Tuyến Băng Dài (làng tuyết → lâu đài → Vua Băng Cổ)</div>
-  <div class="levelCards" id="levelCards"></div>
-  <div class="gameSub" id="saveInfo"></div>
-  <div class="gameSub" style="font-size:12px;opacity:.85">Joystick trái để đi · ⚔️ Đánh · 🌀 Lăn né · 🔥 Cầu lửa · 💚 Hồi máu · 🧪 Bình máu · ✋ Tương tác cứu dân/phá cờ/thắp đuốc/vặn van/phá ấn băng</div>
+  <div class="gameSub">Chọn tuyến ở trại · giáp/vũ khí đang mặc hiện rõ trên nhân vật</div>
+  <div id="menuMain">
+    <div id="menuGear" class="gearPanel panel">
+      <h3>🛡️ TRANG BỊ ĐANG MẶC</h3>
+      <div id="menuGearSlots"></div>
+    </div>
+    <div class="levelCards" id="levelCards"></div>
+  </div>
+  <div class="panel" id="saveInfo"></div>
+  <div class="controlsHint">Joystick trái để đi · ⚔️ Đánh · 🌀 Lăn né · 🔥 Cầu lửa · 💚 Hồi máu · 🧪 Bình máu · 🎒 Xem trang bị · ✋ Tương tác</div>
 </div>
 
 <div class="screen hidden" id="completeScreen">
   <div class="gameTitle" id="completeTitle">HOÀN THÀNH!</div>
   <div class="gameSub" id="completeSub"></div>
-  <div class="summaryBox" id="completeSummary"></div>
+  <div class="summaryBox panel" id="completeSummary"></div>
   <div class="row">
     <button class="bigBtn gold" id="btnNextLevel">MÀN TIẾP ▶</button>
     <button class="bigBtn blue" id="btnCompleteMenu">CHỌN MÀN</button>
