@@ -2,7 +2,7 @@
   "version": 3,
   "versionName": "3.0",
   "zipUrl": "https://namh38873-code.github.io/block-dungeon-web/game-v3.zip",
-  "size": 303338,
-  "sha256": "3b6fba8d76af5e0c9b0b4d89f5e26443f59c3c5950ad8b2d3af6af1825ff59a8",
+  "size": 303640,
+  "sha256": "3f8c042808999d1da8461e4f046d94012d17ecf5bc6df78f6c36ec403c80e471",
   "notes": "v3 tuyến đường dài: đồi núi -> hang động -> hầm ngục trong hang dung nham/băng, checkpoint, minimap tuyến, boss cuối tuyến."
 }
