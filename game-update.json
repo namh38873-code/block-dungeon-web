@@ -1,8 +1,8 @@
 {
-  "version": 6,
-  "versionName": "6.0",
-  "zipUrl": "https://namh38873-code.github.io/block-dungeon-web/game-v6.zip",
-  "size": 328942,
-  "sha256": "171eac138bd8c83dbf8872dde4d755cc01d139b53504421a5b3044a0d4aecd38",
-  "notes": "v6.0: thu nho HUD/nut/joystick dung ti le dien thoai ngang, toast nho gon dong hop, popup loot vua man hinh; moi nut co icon pixel rieng ve cho game (kiem/lan/cau lua/hoi mau/binh mau/trang bi/tuong tac), bo emoji mac dinh."
+  "version": 7,
+  "versionName": "7.0",
+  "zipUrl": "https://namh38873-code.github.io/block-dungeon-web/game-v7.zip",
+  "size": 411504,
+  "sha256": "829104a69c1a462889571b22d9724d3c61f66ca89504a43c8ed285c3e58e5b3e",
+  "notes": "v7.0: mo game loading thang vao sanh lon 68x46 nhieu cong trinh, 5 NPC (bat dau choi qua loading map, ren/nang cap vu khi bang xu, trang bi/kho, hoi mau/mua binh, nhiem vu); HUD mau 1B, nut skill game online, hoi chieu phu den xoay kim dong ho."
 }
